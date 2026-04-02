@@ -26,7 +26,7 @@ class Gazebos(models.Model):
 class User(models.Model):
     full_name = models.CharField(max_length=100, help_text='User full name')
     email = models.EmailField(help_text='User email')
-    phone = models.CharField(max_length=20, help_text='User phone')
+    phone = models.CharField(help_text='User phone')
     password_hash = models.CharField(help_text='User password hash')
 
     ROLE_CHOICES = (
@@ -43,7 +43,7 @@ class User(models.Model):
     )
 
     class Meta:
-        db_table = 'user'
+        db_table = 'users'
         verbose_name = 'User'
         verbose_name_plural = 'Users'
 
@@ -54,8 +54,8 @@ class User(models.Model):
         return '{} - {} - {}'.format(self.full_name, self.email, self.role)
 
 class Booking(models.Model):
-    user_id = models.ForeignKey(User, on_delete=models.CASCADE, help_text='User id')
-    gazebo_id = models.ForeignKey(Gazebos, on_delete=models.CASCADE, help_text='Gazebos id')
+    user = models.ForeignKey(User, on_delete=models.CASCADE, help_text='User id')
+    gazebo = models.ForeignKey(Gazebos, on_delete=models.CASCADE, help_text='Gazebos id')
     start_datetime = models.DateTimeField(help_text='Gazebos start_date')
     end_datetime = models.DateTimeField(help_text='Gazebos end_date')
     total_price = models.FloatField(help_text='Gazebos total_price')
