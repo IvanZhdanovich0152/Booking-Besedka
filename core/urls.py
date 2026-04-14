@@ -23,5 +23,5 @@ urlpatterns = [
 
 
 #================= API ===================
-    path('api/v1/bookings/', include('bookings.urls')),
+    path('api/v1/bk/', include('bookings.urls')),
 ]
