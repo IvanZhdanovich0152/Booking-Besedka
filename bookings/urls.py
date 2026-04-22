@@ -1,14 +1,20 @@
-from django.urls import path
+from django.urls import path, include
 from . import views
+from rest_framework.routers import DefaultRouter
 
 
+User_router = DefaultRouter()
+User_router.register('users', views.UserViewSet, basename='users')
+
+Gazebo_router = DefaultRouter()
+Gazebo_router.register('gazebos', views.GazeboViewSet, basename='gazebos')
+
+Booking_router = DefaultRouter()
+Booking_router.register('bookings', views.BookingViewSet, basename='bookings')
 urlpatterns = [
-    path('gazebos-list/', views.GazeboListAPIView.as_view(), name='gazebo-list'),
-    path('gazebo-detail/<int:pk>', views.GazeboDetailAPIView.as_view(), name='gazebo-detail'),
+    path('', include(Gazebo_router.urls)),
 
-    path('users-list/', views.UserListAPIView.as_view(), name='users-list'),
-    path('user-detail/<int:pk>', views.UserDetailAPIView.as_view(), name='user-detail'),
+    path('', include(User_router.urls)),
 
-    path('bookings-list/', views.BookingListAPIView.as_view(), name='bookings-list'),
-    path('booking-detail/<int:pk>', views.BookingDetailAPIView.as_view(), name='booking-detail'),
+    path('', include(Booking_router.urls)),
 ]

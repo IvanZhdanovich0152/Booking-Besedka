@@ -14,13 +14,17 @@ class UserSerializer(serializers.ModelSerializer):
         fields = ('full_name', 'email')
 
 class BookingSerializer(serializers.ModelSerializer):
+    start_datetime = serializers.DateTimeField(allow_null=True, required=False)
+    end_datetime = serializers.DateTimeField(allow_null=True, required=False)
+
     class Meta:
         model = Booking
-        fields = '__all__'
+        fields = "__all__"
 
     def validate(self, data):
-        start_time = data['start_time']
-        end_time = data['end_time']
-        if end_time <= start_time:
-            raise serializers.ValidationError('End time must be after start time')
+        start_datetime = data.get("start_datetime")
+        end_datetime = data.get("end_datetime")
+
+        if start_datetime and end_datetime and end_datetime <= start_datetime:
+            raise serializers.ValidationError("End time must be after start time")
         return data
